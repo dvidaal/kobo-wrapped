@@ -18,7 +18,7 @@ const BOOK_FIELDS: Record<string, string[]> = {
   publisher: ['Publisher'],
   language: ['Language'],
   isbn: ['ISBN'],
-  pages: ['___PageCount', 'PageCount', 'Pages'],
+  pages: ['___NumPages', '___PageCount', 'PageCount', 'Pages'],
   words: ['___WordCount', 'WordCount'],
   percentRead: ['___PercentRead', 'PercentRead'],
   status: ['ReadStatus'],
@@ -37,9 +37,11 @@ const HIGHLIGHT_FIELDS: Record<string, string[]> = {
 
 const LOOKUP_FIELDS: Record<string, string[]> = {
   word: ['Text'],
-  bookId: ['VolumeID', 'ContentID'],
+  bookId: ['VolumeID', 'VolumeId', 'ContentID'],
   createdAt: ['DateCreated'],
 }
+
+const TEXT_FIELDS = new Set(['title', 'author'])
 
 function selectExpression(columns: Set<string>, candidates: string[], alias: string): string {
   const match = candidates.find((candidate) => columns.has(candidate))
@@ -48,9 +50,30 @@ function selectExpression(columns: Set<string>, candidates: string[], alias: str
     : `NULL AS ${quoteIdentifier(alias)}`
 }
 
+function selectTextExpression(
+  columns: Set<string>,
+  candidates: string[],
+  alias: string,
+): string {
+  const matches = candidates.filter((candidate) => columns.has(candidate))
+  if (matches.length === 0) {
+    return `NULL AS ${quoteIdentifier(alias)}`
+  }
+
+  const values = matches.map(
+    (candidate) => `NULLIF(TRIM(${quoteIdentifier(candidate)}), '')`,
+  )
+  const expression = values.length === 1 ? values[0] : `COALESCE(${values.join(', ')})`
+  return `${expression} AS ${quoteIdentifier(alias)}`
+}
+
 function selectFields(fields: Record<string, string[]>, columns: Set<string>): string {
   return Object.entries(fields)
-    .map(([alias, candidates]) => selectExpression(columns, candidates, alias))
+    .map(([alias, candidates]) =>
+      TEXT_FIELDS.has(alias)
+        ? selectTextExpression(columns, candidates, alias)
+        : selectExpression(columns, candidates, alias),
+    )
     .join(', ')
 }
 
