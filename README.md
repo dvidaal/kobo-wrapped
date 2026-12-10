@@ -29,6 +29,17 @@ npm run preview  # serve the production build
 npm run test     # run unit tests
 ```
 
+## Deploy
+
+The app is fully static: the production build in `dist` can be hosted anywhere.
+
+```bash
+npm run build
+npx vercel --prod
+```
+
+Vercel detects Vite automatically. Security and caching headers are defined in `vercel.json`.
+
 ## Getting your Kobo database
 
 1. Connect the Kobo by USB and tap **Connect** on the device.
