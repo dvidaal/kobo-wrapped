@@ -1,25 +1,20 @@
 import type { ReactNode } from 'react'
 
 interface SlideLayoutProps {
-  eyebrow: string
-  accent: string
+  label: string
   children: ReactNode
 }
 
-export function SlideLayout({ eyebrow, accent, children }: SlideLayoutProps) {
+export function SlideLayout({ label, children }: SlideLayoutProps) {
   return (
-    <section className="relative flex w-full flex-1 flex-col justify-center overflow-hidden px-6 py-8 sm:px-12">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute left-1/2 top-1/2 h-[85vmin] w-[85vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[100px]"
-          style={{ backgroundColor: accent }}
-        />
-      </div>
-      <div className="relative mx-auto w-full max-w-2xl">
-        <p className="text-[11px] font-medium uppercase tracking-[0.3em]" style={{ color: accent }}>
-          {eyebrow}
-        </p>
-        <div className="mt-6">{children}</div>
+    <section className="gutter flex min-h-full w-full flex-1 flex-col pb-2 pt-6 sm:pt-10 [@media(max-height:560px)]:pt-3">
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
+        <header className="border-b border-line pb-3">
+          <span className="text-[10px] uppercase tracking-[0.3em] text-muted">{label}</span>
+        </header>
+        <div className="flex flex-1 flex-col py-6 sm:py-8 [@media(max-height:560px)]:py-3">
+          <div className="my-auto flex flex-col">{children}</div>
+        </div>
       </div>
     </section>
   )

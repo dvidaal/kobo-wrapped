@@ -3,33 +3,22 @@ import { formatReadingTime } from '../../../lib/wrapped/format'
 import { SlideLayout } from './SlideLayout'
 
 export function TopBooksSlide({ books }: { books: RankedBook[] }) {
-  const max = Math.max(...books.map((book) => book.readingSeconds), 1)
-
   return (
-    <SlideLayout eyebrow="Your top books" accent="var(--color-lilac)">
-      <h2 className="font-display text-3xl leading-tight sm:text-4xl">
-        The ones that stayed with you.
-      </h2>
-      <ol className="mt-8 space-y-4">
+    <SlideLayout label="Most read">
+      <h2 className="font-display text-4xl leading-[1.06] sm:text-5xl">The ones that stayed.</h2>
+      <ol className="mt-6 divide-y divide-line border-y border-line sm:mt-8">
         {books.map((book, index) => (
-          <li key={book.id} className="flex items-baseline gap-4">
-            <span className="w-5 shrink-0 font-display text-sm text-muted">
+          <li key={book.id} className="flex items-baseline gap-4 py-3 sm:py-3.5">
+            <span className="w-5 shrink-0 text-[10px] tabular-nums text-muted">
               {String(index + 1).padStart(2, '0')}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{book.title}</p>
-              <p className="truncate text-xs text-muted">{book.author ?? 'Unknown author'}</p>
-              <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="animate-grow-bar h-full rounded-full bg-lilac"
-                  style={{
-                    width: `${Math.max(6, (book.readingSeconds / max) * 100)}%`,
-                    animationDelay: `${index * 70}ms`,
-                  }}
-                />
-              </div>
+              <p className="truncate font-display text-xl leading-tight sm:text-2xl">{book.title}</p>
+              <p className="mt-0.5 truncate text-[10px] uppercase tracking-[0.15em] text-muted">
+                {book.author ?? 'Unknown author'}
+              </p>
             </div>
-            <span className="shrink-0 text-xs tabular-nums text-muted">
+            <span className="shrink-0 text-[11px] tabular-nums text-muted">
               {formatReadingTime(book.readingSeconds)}
             </span>
           </li>

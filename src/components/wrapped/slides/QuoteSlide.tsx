@@ -4,13 +4,28 @@ interface QuoteSlideProps {
   highlight: { text: string; bookTitle: string }
 }
 
+function sizeFor(text: string): string {
+  if (text.length > 220) {
+    return 'text-[clamp(1.15rem,min(3.4vw,4.4vh),1.75rem)]'
+  }
+  if (text.length > 120) {
+    return 'text-[clamp(1.4rem,min(4.6vw,5.6vh),2.4rem)]'
+  }
+  return 'text-[clamp(1.7rem,min(6vw,7vh),3.2rem)]'
+}
+
 export function QuoteSlide({ highlight }: QuoteSlideProps) {
   return (
-    <SlideLayout eyebrow="You highlighted this" accent="var(--color-rose)">
-      <blockquote className="font-display text-[clamp(1.7rem,6vw,2.9rem)] leading-[1.15] text-balance">
+    <SlideLayout label="A line worth keeping">
+      <div className="h-px w-10 bg-accent" />
+      <blockquote
+        className={`mt-6 break-words font-display leading-[1.18] text-balance ${sizeFor(
+          highlight.text,
+        )}`}
+      >
         “{highlight.text}”
       </blockquote>
-      <p className="mt-8 text-[10px] uppercase tracking-[0.25em] text-muted">
+      <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-muted">
         From {highlight.bookTitle}
       </p>
     </SlideLayout>

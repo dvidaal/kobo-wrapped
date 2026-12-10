@@ -6,20 +6,16 @@ export function OutroSlide({ wrapped }: { wrapped: Wrapped }) {
   const { totals } = wrapped
 
   return (
-    <SlideLayout eyebrow="That's a wrap" accent="var(--color-ember)">
-      <h2 className="font-display text-[clamp(3rem,12vw,5rem)] leading-[0.9] tracking-tight">
-        See you next year.
+    <SlideLayout label="That's a wrap">
+      <h2 className="font-display text-[clamp(2.6rem,min(14vw,20vh),6rem)] leading-[0.94] tracking-[-0.01em]">
+        See you
+        <br />
+        next year.
       </h2>
-      <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
-        You read for {formatReadingTime(totals.readingSeconds)}, turned{' '}
-        {formatNumber(totals.pagesRead)} pages and kept {formatNumber(totals.highlights)} lines
-        worth remembering.
+      <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted">
+        {formatReadingTime(totals.readingSeconds)} of reading, {formatNumber(totals.pagesRead)} pages
+        turned and {formatNumber(totals.highlights)} lines kept.
       </p>
-      <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-muted">
-        <span>{formatNumber(totals.books)} books in your library</span>
-        <span>{formatNumber(totals.shelves)} shelves</span>
-        <span>Made for readers</span>
-      </div>
     </SlideLayout>
   )
 }

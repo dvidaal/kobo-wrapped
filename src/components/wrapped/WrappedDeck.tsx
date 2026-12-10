@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { ArrowLeftIcon } from '../icons'
+import { ArrowRightIcon } from '../icons'
 
 interface WrappedDeckProps {
   children: ReactNode
@@ -79,61 +79,59 @@ export function WrappedDeck({ children, onExit }: WrappedDeckProps) {
 
   return (
     <div
-      className="relative flex h-dvh w-full touch-pan-y flex-col overflow-hidden bg-canvas"
+      className="flex h-dvh w-full touch-pan-y flex-col overflow-hidden bg-paper text-ink"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
     >
-      <div className="absolute inset-x-0 top-0 z-30 h-[2px] bg-white/5">
+      <div className="h-px w-full bg-line">
         <div
-          className="h-full bg-cream/70 transition-[width] duration-500"
+          className="h-px bg-ink transition-[width] duration-500"
           style={{ width: `${((index + 1) / total) * 100}%` }}
         />
       </div>
 
-      <header className="relative z-20 flex items-center justify-between px-5 pt-5">
-        <button
-          type="button"
-          onClick={onExit}
-          aria-label="Back to upload"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-cream/30 hover:text-cream"
-        >
-          <ArrowLeftIcon />
-        </button>
-        <div className="flex items-center gap-1.5" aria-hidden>
-          {slides.map((_, slideIndex) => (
-            <span
-              key={slideIndex}
-              className={`h-1 rounded-full transition-all duration-300 ${
-                slideIndex === index ? 'w-5 bg-cream' : 'w-1 bg-white/20'
-              }`}
-            />
-          ))}
+      <header className="gutter safe-top">
+        <div className="mx-auto flex w-full max-w-3xl items-center justify-between">
+          <button
+            type="button"
+            onClick={onExit}
+            className="-m-3 p-3 text-[10px] uppercase tracking-[0.25em] text-muted transition hover:text-ink"
+          >
+            Close
+          </button>
+          <span className="text-[10px] tabular-nums tracking-[0.15em] text-muted">
+            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
         </div>
-        <span className="w-9 text-right text-[11px] tabular-nums text-muted">
-          {index + 1}/{total}
-        </span>
       </header>
 
-      <div key={index} className="animate-rise-in relative z-10 flex flex-1" aria-live="polite">
+      <div
+        key={index}
+        className="no-scrollbar animate-rise flex min-h-0 flex-1 flex-col overflow-y-auto"
+        aria-live="polite"
+      >
         {slides[index]}
       </div>
 
-      <footer className="safe-bottom relative z-20 flex items-center justify-between px-5 pb-5">
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          disabled={index === 0}
-          className="text-sm text-muted transition hover:text-cream disabled:opacity-30 disabled:hover:text-muted"
-        >
-          Back
-        </button>
-        <button
-          type="button"
-          onClick={() => (isLast ? onExit() : go(index + 1))}
-          className="rounded-full bg-cream px-5 py-2.5 text-sm font-medium text-canvas transition hover:bg-white"
-        >
-          {isLast ? 'Read another year' : 'Next'}
-        </button>
+      <footer className="gutter safe-bottom">
+        <div className="mx-auto flex w-full max-w-3xl items-center justify-between">
+          <button
+            type="button"
+            onClick={() => go(index - 1)}
+            disabled={index === 0}
+            className="-m-3 p-3 text-[10px] uppercase tracking-[0.25em] text-muted transition hover:text-ink disabled:opacity-25 disabled:hover:text-muted"
+          >
+            Back
+          </button>
+          <button
+            type="button"
+            onClick={() => (isLast ? onExit() : go(index + 1))}
+            className="group -m-3 flex items-center gap-2 p-3 text-[10px] uppercase tracking-[0.25em] transition hover:text-accent"
+          >
+            {isLast ? 'Start over' : 'Next'}
+            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </button>
+        </div>
       </footer>
     </div>
   )

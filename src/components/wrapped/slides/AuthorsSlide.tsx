@@ -9,34 +9,29 @@ interface AuthorsSlideProps {
 
 export function AuthorsSlide({ authors, series }: AuthorsSlideProps) {
   return (
-    <SlideLayout eyebrow="Most-read authors" accent="var(--color-mint)">
-      <h2 className="font-display text-3xl leading-tight sm:text-4xl">
-        You kept coming back to…
-      </h2>
-      <ul className="mt-8 space-y-5">
+    <SlideLayout label="Authors">
+      <h2 className="font-display text-4xl leading-[1.06] sm:text-5xl">You kept coming back.</h2>
+      <ol className="mt-6 divide-y divide-line border-y border-line sm:mt-8">
         {authors.map((author) => (
           <li
             key={author.name}
-            className="flex items-end justify-between gap-4 border-b border-line pb-4"
+            className="flex items-baseline justify-between gap-4 py-3 sm:py-4"
           >
-            <div>
-              <p className="font-display text-2xl sm:text-3xl">{author.name}</p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted">
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-display text-2xl leading-tight">{author.name}</p>
+              <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted">
                 {author.books} {author.books === 1 ? 'book' : 'books'}
               </p>
             </div>
-            <span className="shrink-0 text-sm tabular-nums text-mint">
+            <span className="shrink-0 text-[11px] tabular-nums text-muted">
               {formatReadingTime(author.readingSeconds)}
             </span>
           </li>
         ))}
-      </ul>
+      </ol>
       {series ? (
-        <p className="mt-8 text-sm text-muted">
-          The series you devoured:{' '}
-          <span className="text-cream">
-            {series.name} ({series.books} books)
-          </span>
+        <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-muted">
+          Series you devoured · {series.name} ({series.books} books)
         </p>
       ) : null}
     </SlideLayout>
