@@ -11,7 +11,12 @@ function Row({ label, value }: { label: string; value: string }) {
   )
 }
 
+const COVERAGE_THRESHOLD = 0.5
+
 export function TotalsSlide({ totals }: { totals: WrappedTotals }) {
+  const showPages = totals.pagesCoverage >= COVERAGE_THRESHOLD
+  const showWords = totals.wordsCoverage >= COVERAGE_THRESHOLD
+
   return (
     <SlideLayout label="The numbers">
       <div className="flex items-end gap-4">
@@ -27,8 +32,8 @@ export function TotalsSlide({ totals }: { totals: WrappedTotals }) {
 
       <dl className="mt-6 divide-y divide-line border-y border-line sm:mt-8">
         <Row label="Time read" value={formatReadingTime(totals.readingSeconds)} />
-        <Row label="Pages" value={formatNumber(totals.pagesRead)} />
-        <Row label="Words" value={formatCompact(totals.wordsRead)} />
+        {showPages ? <Row label="Pages" value={formatNumber(totals.pagesRead)} /> : null}
+        {showWords ? <Row label="Words" value={formatCompact(totals.wordsRead)} /> : null}
         <Row label="Authors" value={formatNumber(totals.authors)} />
         <Row label="Highlights" value={formatNumber(totals.highlights)} />
         <Row label="Looked up" value={formatNumber(totals.lookups)} />

@@ -22,6 +22,8 @@ export interface WrappedTotals {
   readingSeconds: number
   pagesRead: number
   wordsRead: number
+  pagesCoverage: number
+  wordsCoverage: number
   highlights: number
   lookups: number
   authors: number
@@ -52,6 +54,14 @@ function toRankedBook(book: Book): RankedBook {
     percentRead: book.percentRead,
     pages: book.pages,
   }
+}
+
+function coverage(books: Book[], field: (book: Book) => number | null): number {
+  if (books.length === 0) {
+    return 0
+  }
+
+  return books.filter((book) => field(book) !== null).length / books.length
 }
 
 function computeYear(books: Book[]): number {
@@ -161,6 +171,8 @@ export function computeWrapped(library: Library): Wrapped {
     wordsRead: Math.round(
       books.reduce((total, book) => total + ((book.words ?? 0) * book.percentRead) / 100, 0),
     ),
+    pagesCoverage: coverage(active, (book) => book.pages),
+    wordsCoverage: coverage(active, (book) => book.words),
     highlights: library.highlights.length,
     lookups: library.lookups.length,
     authors: authors.size,

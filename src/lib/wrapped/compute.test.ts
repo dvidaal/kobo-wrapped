@@ -17,6 +17,11 @@ describe('computeWrapped', () => {
     expect(formatReadingTime(wrapped.totals.readingSeconds)).toBe('87h')
   })
 
+  it('reports page and word coverage', () => {
+    expect(wrapped.totals.pagesCoverage).toBe(1)
+    expect(wrapped.totals.wordsCoverage).toBe(1)
+  })
+
   it('ranks the most read book and author', () => {
     expect(wrapped.topBooks[0]?.title).toBe('A Little Life')
     expect(wrapped.topAuthors[0]?.name).toBe('Madeline Miller')
@@ -46,6 +51,8 @@ describe('computeWrapped', () => {
     })
 
     expect(empty.totals.books).toBe(0)
+    expect(empty.totals.pagesCoverage).toBe(0)
+    expect(empty.totals.wordsCoverage).toBe(0)
     expect(empty.topBooks).toEqual([])
     expect(empty.topHighlight).toBeNull()
     expect(empty.topSeries).toBeNull()
