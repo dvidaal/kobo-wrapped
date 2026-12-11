@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { WrappedDeck } from '../components/wrapped/WrappedDeck'
+import type { Tone } from '../components/wrapped/tones'
 import { AuthorsSlide } from '../components/wrapped/slides/AuthorsSlide'
 import { IntroSlide } from '../components/wrapped/slides/IntroSlide'
 import { OutroSlide } from '../components/wrapped/slides/OutroSlide'
@@ -17,9 +18,16 @@ interface WrappedScreenProps {
 
 export function WrappedScreen({ library, onRestart }: WrappedScreenProps) {
   const wrapped = useMemo(() => computeWrapped(library), [library])
+  const tones: Tone[] = ['terracotta', 'mustard']
+
+  if (wrapped.topBooks.length > 0) tones.push('sage')
+  if (wrapped.topAuthors.length > 0) tones.push('cobalt')
+  if (wrapped.topHighlight) tones.push('plum')
+  if (wrapped.topWords.length > 0) tones.push('teal')
+  tones.push('ink')
 
   return (
-    <WrappedDeck onExit={onRestart}>
+    <WrappedDeck tones={tones} onExit={onRestart}>
       <IntroSlide year={wrapped.year} />
       <TotalsSlide totals={wrapped.totals} />
       {wrapped.topBooks.length > 0 ? <TopBooksSlide books={wrapped.topBooks} /> : null}

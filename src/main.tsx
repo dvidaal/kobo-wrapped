@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter/wght.css'
-import '@fontsource-variable/fraunces/full.css'
-import '@fontsource-variable/fraunces/full-italic.css'
+import '@fontsource-variable/inter/wght-italic.css'
+import '@fontsource-variable/unbounded/wght.css'
 import App from './App'
 import './styles.css'
 

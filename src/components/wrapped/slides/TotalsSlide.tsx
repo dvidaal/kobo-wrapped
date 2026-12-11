@@ -1,17 +1,22 @@
+import type { ReactNode } from 'react'
 import type { WrappedTotals } from '../../../lib/wrapped/compute'
 import { formatCompact, formatNumber, formatReadingTime } from '../../../lib/wrapped/format'
+import { CountUp } from '../CountUp'
 import { SlideLayout } from './SlideLayout'
 
-function Row({ label, value }: { label: string; value: string }) {
+const COVERAGE_THRESHOLD = 0.5
+
+function Row({ label, value, delay }: { label: string; value: ReactNode; delay: number }) {
   return (
-    <div className="flex items-baseline justify-between py-2.5">
-      <dt className="text-[10px] uppercase tracking-[0.2em] text-muted">{label}</dt>
-      <dd className="font-display text-xl">{value}</dd>
+    <div
+      className="reveal flex items-baseline justify-between py-[clamp(0.15rem,1vh,0.625rem)]"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <dt className="tone-muted text-[10px] uppercase tracking-[0.2em]">{label}</dt>
+      <dd className="font-display text-[clamp(1rem,2.2vh,1.25rem)] tabular-nums">{value}</dd>
     </div>
   )
 }
-
-const COVERAGE_THRESHOLD = 0.5
 
 export function TotalsSlide({ totals }: { totals: WrappedTotals }) {
   const showPages = totals.pagesCoverage >= COVERAGE_THRESHOLD
@@ -19,25 +24,55 @@ export function TotalsSlide({ totals }: { totals: WrappedTotals }) {
 
   return (
     <SlideLayout label="The numbers">
-      <div className="flex items-end gap-4">
-        <span className="font-display text-[clamp(4rem,min(22vw,30vh),9rem)] leading-[0.8]">
-          {totals.finished}
-        </span>
-        <span className="pb-2 text-[10px] uppercase leading-relaxed tracking-[0.2em] text-muted">
-          books
-          <br />
-          finished
-        </span>
-      </div>
+      <div className="grid gap-[clamp(0.75rem,3.5vh,2rem)] [@media(min-width:640px)_and_(max-height:560px)]:grid-cols-2 [@media(min-width:640px)_and_(max-height:560px)]:items-center">
+        <div className="reveal flex items-end gap-4" style={{ animationDelay: '60ms' }}>
+          <span className="font-display text-[clamp(3rem,min(20vw,23vh),8rem)] leading-[0.8] tabular-nums">
+            <CountUp value={totals.finished} format={formatNumber} />
+          </span>
+          <span className="tone-muted pb-1.5 text-[10px] uppercase leading-relaxed tracking-[0.2em]">
+            books
+            <br />
+            finished
+          </span>
+        </div>
 
-      <dl className="mt-6 divide-y divide-line border-y border-line sm:mt-8">
-        <Row label="Time read" value={formatReadingTime(totals.readingSeconds)} />
-        {showPages ? <Row label="Pages" value={formatNumber(totals.pagesRead)} /> : null}
-        {showWords ? <Row label="Words" value={formatCompact(totals.wordsRead)} /> : null}
-        <Row label="Authors" value={formatNumber(totals.authors)} />
-        <Row label="Highlights" value={formatNumber(totals.highlights)} />
-        <Row label="Looked up" value={formatNumber(totals.lookups)} />
-      </dl>
+        <dl className="tone-divide tone-line divide-y border-y">
+          <Row
+            label="Time read"
+            value={<CountUp value={totals.readingSeconds} format={formatReadingTime} />}
+            delay={120}
+          />
+          {showPages ? (
+            <Row
+              label="Pages"
+              value={<CountUp value={totals.pagesRead} format={formatNumber} />}
+              delay={180}
+            />
+          ) : null}
+          {showWords ? (
+            <Row
+              label="Words"
+              value={<CountUp value={totals.wordsRead} format={formatCompact} />}
+              delay={240}
+            />
+          ) : null}
+          <Row
+            label="Authors"
+            value={<CountUp value={totals.authors} format={formatNumber} />}
+            delay={300}
+          />
+          <Row
+            label="Highlights"
+            value={<CountUp value={totals.highlights} format={formatNumber} />}
+            delay={360}
+          />
+          <Row
+            label="Looked up"
+            value={<CountUp value={totals.lookups} format={formatNumber} />}
+            delay={420}
+          />
+        </dl>
+      </div>
     </SlideLayout>
   )
 }

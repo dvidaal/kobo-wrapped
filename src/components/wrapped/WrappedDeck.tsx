@@ -9,13 +9,15 @@ import {
   type ReactNode,
 } from 'react'
 import { ArrowRightIcon } from '../icons'
+import type { Tone } from './tones'
 
 interface WrappedDeckProps {
   children: ReactNode
+  tones: Tone[]
   onExit: () => void
 }
 
-export function WrappedDeck({ children, onExit }: WrappedDeckProps) {
+export function WrappedDeck({ children, tones, onExit }: WrappedDeckProps) {
   const slides = useMemo(() => Children.toArray(children), [children])
   const total = slides.length
   const [index, setIndex] = useState(0)
@@ -76,32 +78,43 @@ export function WrappedDeck({ children, onExit }: WrappedDeckProps) {
   }
 
   const isLast = index === total - 1
+  const tone = tones[index] ?? 'paper'
 
   return (
     <div
-      className="flex h-dvh w-full touch-pan-y flex-col overflow-hidden bg-paper text-ink"
+      data-tone={tone}
+      className="flex h-dvh w-full touch-pan-y flex-col overflow-hidden"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
     >
-      <div className="h-px w-full bg-line">
-        <div
-          className="h-px bg-ink transition-[width] duration-500"
-          style={{ width: `${((index + 1) / total) * 100}%` }}
-        />
-      </div>
-
       <header className="gutter safe-top">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between">
-          <button
-            type="button"
-            onClick={onExit}
-            className="-m-3 p-3 text-[10px] uppercase tracking-[0.25em] text-muted transition hover:text-ink"
-          >
-            Close
-          </button>
-          <span className="text-[10px] tabular-nums tracking-[0.15em] text-muted">
-            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-          </span>
+        <div className="mx-auto w-full max-w-3xl">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={onExit}
+              className="tone-muted hover-tone-ink -m-3 p-3 text-[10px] uppercase tracking-[0.25em] transition"
+            >
+              Close
+            </button>
+            <span className="tone-muted text-[10px] tabular-nums tracking-[0.15em]">
+              {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            </span>
+          </div>
+          <div className="mt-3 flex gap-1.5" aria-hidden="true">
+            {Array.from({ length: total }, (_, segment) => (
+              <span
+                key={segment}
+                className="tone-line-bg h-[3px] flex-1 overflow-hidden rounded-full"
+              >
+                <span
+                  className={`tone-accent-bg block h-full rounded-full transition-[width] duration-500 ${
+                    segment <= index ? 'w-full' : 'w-0'
+                  }`}
+                />
+              </span>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -119,14 +132,14 @@ export function WrappedDeck({ children, onExit }: WrappedDeckProps) {
             type="button"
             onClick={() => go(index - 1)}
             disabled={index === 0}
-            className="-m-3 p-3 text-[10px] uppercase tracking-[0.25em] text-muted transition hover:text-ink disabled:opacity-25 disabled:hover:text-muted"
+            className="tone-muted hover-tone-ink -m-3 p-3 text-[10px] uppercase tracking-[0.25em] transition disabled:opacity-25 disabled:hover:text-[color:var(--tone-muted)]"
           >
             Back
           </button>
           <button
             type="button"
             onClick={() => (isLast ? onExit() : go(index + 1))}
-            className="group -m-3 flex items-center gap-2 p-3 text-[10px] uppercase tracking-[0.25em] transition hover:text-accent"
+            className="group tone-muted hover-tone-accent -m-3 flex items-center gap-2 p-3 text-[10px] uppercase tracking-[0.25em] transition"
           >
             {isLast ? 'Start over' : 'Next'}
             <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
